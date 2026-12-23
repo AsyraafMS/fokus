@@ -43,7 +43,6 @@ button:focus-visible {
 .controls {
   display: flex;
   justify-content: space-between;
-  /* Lines the button text, not its padded hit area, up with the column edges. */
   margin: 0 calc(-1 * var(--space-1));
 }
 

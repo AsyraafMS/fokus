@@ -13,7 +13,7 @@ function createContext(): AudioContext {
   return new Context()
 }
 
-/** Call synchronously from a click, or the browser may refuse to play. Returns the stop function. */
+/** Call synchronously from a click, or the browser may refuse to play. */
 export function startRain(): () => void {
   const context = createContext()
   const { sampleRate } = context
@@ -35,8 +35,7 @@ export function startRain(): () => void {
 
   source.connect(lowpass).connect(gain).connect(context.destination)
   source.start()
-  // Rejects only when stopped before it has resumed, which needs no handling.
-  context.resume().catch(() => {})
+  void context.resume()
 
   return () => {
     source.stop()

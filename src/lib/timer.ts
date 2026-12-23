@@ -39,7 +39,6 @@ export function reduceTimer(state: TimerState, event: TimerEvent): TimerState {
 
 function elapse(state: TimerState, deltaMs: number): TimerState {
   if (deltaMs < state.remainingMs) return { ...state, remainingMs: state.remainingMs - deltaMs }
-  // Time past zero is dropped so a late tick never eats into the next phase.
   return state.phase === 'focus'
     ? { phase: 'break', status: 'idle', remainingMs: BREAK_MS, completedFocus: state.completedFocus + 1 }
     : { ...initialTimer(), completedFocus: state.completedFocus }
