@@ -1,8 +1,9 @@
 # fokus
 
-Pomodoro focus timer with Web Audio ambient noise and a local session log.
+Pomodoro focus timer with rain noise synthesised in Web Audio.
 
-Status: **scaffold** (0.0.1). The v0.1 feature lands via pull request.
+Status: **0.1.0**. A 25 minute focus and 5 minute break timer with optional rain noise.
+There is no session log yet, so the completed count resets when you reload the page.
 
 ## Run it
 
@@ -23,5 +24,7 @@ npm run verify     # typecheck, lint, build, test
 
 ## Changelog
 
+- 0.1.0: focus and break timer with pause, resume and reset, a row of dots for
+  completed focus sessions, and rain noise generated in the browser.
 - 0.0.1: repository scaffold (Vite, React 19, TypeScript, Vitest, ESLint, `verify`
   gate, offline and palette guardrail tests).
